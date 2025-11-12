@@ -1,0 +1,5 @@
+(library
+ (name semestral)
+ (modules token lexer ast parser codeGen astPrinter)
+ (libraries llvm)
+)

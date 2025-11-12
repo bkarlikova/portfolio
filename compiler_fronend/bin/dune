@@ -1,0 +1,8 @@
+(executable
+ (public_name semestral)
+ (name main)
+ (libraries semestral llvm))
+
+(env
+ (dev
+  (link_flags (:standard))))
