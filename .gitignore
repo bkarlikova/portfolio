@@ -20,3 +20,4 @@ exploding_kittens/**/bin/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+.mypy_cache/

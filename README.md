@@ -1,5 +1,11 @@
 # Portfolio
 
+### ▪️ [Exploding Kittens](exploding_kittens)
+
+A console version of the card game for 2 to 5 players, against bots or over a network, written in `Kotlin`. Card packs are plugins, so new cards don't require changes to the game itself.
+
+---
+
 ### ▪️ [Tiny Prolog Interpreter](tiny_prolog_interpreter)
 
 Evaluates a subset of Prolog using unification and a custom virtual machine, implemented in `F#`.  
