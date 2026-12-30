@@ -1,4 +1,5 @@
 #include "cave.h"
+#include <cstdint>
 
 template<typename T_>
 pair<T_, T_> operator+(pair<T_, T_> a, pair<T_, T_> b) {
@@ -114,7 +115,7 @@ pair<int, int> Cave::getSize() const {
 
 size_t Cave::getHash(const pair<int, int> &position, const Sensor & s) const {
     if (caveMap.at(position.first).at(position.second) == WALL) {
-        return SIZE_T_MAX;
+        return SIZE_MAX;
     }
     size_t hash = 0;
     if (s.mode == LIDAR) {
