@@ -1,3 +1,0 @@
-/Users/barborakarlikova/git_hub_portfolio/PA2 - sem/cmake-build-debug/CMakeFiles/SEMESTRAL.dir
-/Users/barborakarlikova/git_hub_portfolio/PA2 - sem/cmake-build-debug/CMakeFiles/edit_cache.dir
-/Users/barborakarlikova/git_hub_portfolio/PA2 - sem/cmake-build-debug/CMakeFiles/rebuild_cache.dir

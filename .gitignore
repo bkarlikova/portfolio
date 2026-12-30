@@ -1,0 +1,22 @@
+cv/
+# Build output
+_build/
+build/
+cmake-build-*/
+obj/
+.gradle/
+.kotlin/
+# compiler_frontend/bin holds source code, so bin/ is only ignored where it is build output
+gamebook/bin/
+gamebook/karlibar
+lost_agent_localisation/bin/
+lost_agent_localisation/main.out
+tiny_prolog_interpreter/bin/
+exploding_kittens/**/bin/
+
+# Editors, caches and OS files
+.idea/
+.vscode/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
