@@ -25,7 +25,7 @@ Includes visualization of matching keypoints and distance metrics.
 
 ---
 
-### ▪️ [Lost Agent Localization](lost_agent_localization)
+### ▪️ [Lost Agent Localization](lost_agent_localisation)
 
 Implemented an algorithm for finding an agent’s position on a known map based on its scanning range and detection abilities, written in `C++`.
 
