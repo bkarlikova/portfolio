@@ -26,6 +26,7 @@ module CodeGen :
     val unify_cond_val : L.llbuilder -> L.llvalue -> L.llvalue
     val get_element_on_index :
       code_gen_env -> L.llvalue -> L.llvalue -> string -> L.llvalue
+    val is_terminated : L.llbuilder -> bool
     val code_gen_alloc_variable :
       code_gen_env -> Ast.VarNode.t -> code_gen_env
     val code_gen_get_existing_variable :
@@ -51,5 +52,6 @@ module CodeGen :
     val code_gen_write : code_gen_env -> Ast.WriteNode.t -> code_gen_env
     val code_gen_assign : code_gen_env -> Ast.AssignNode.t -> code_gen_env
     val code_gen_exit : code_gen_env -> code_gen_env
+    val code_gen_module : Ast.ProgramNode.t -> L.llmodule
     val code_gen_program : Ast.ProgramNode.t -> unit
   end

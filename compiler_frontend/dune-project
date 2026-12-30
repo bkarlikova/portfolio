@@ -6,4 +6,7 @@
 
 (package
  (name semestral)
- (depends ocaml llvm))
+ (depends
+  ocaml
+  llvm
+  (ounit2 :with-test)))

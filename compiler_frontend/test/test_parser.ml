@@ -101,6 +101,12 @@ let () =
                                 (ExprNode.Value (ValNode.Val (IntValue 2)))))
                             ]
                             ))));
+    "unary minus applies only to its operand" >:: (fun _ ->
+      let x = ExprNode.Variable (VarNode.Variable ("x", false, ValNode.Val None)) in
+      test_parse_expression "-x + 5"
+        (ExprNode.BinOp (BinaryOpNode.create Add
+          (ExprNode.UnaryOp x)
+          (ExprNode.Value (ValNode.Val (IntValue 5))))));
     "parse function call" >:: test_parse_expr_w_func_call;
     ]
   )

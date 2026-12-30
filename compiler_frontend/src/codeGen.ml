@@ -79,6 +79,9 @@ module CodeGen = struct
     L.build_in_bounds_gep array_type array_ptr [| zero; index |] name env.builder
 
 
+  let is_terminated (builder: L.llbuilder) =
+    L.block_terminator (L.insertion_block builder) <> None
+
   let rec code_gen_alloc_variable (env: code_gen_env) (var : VarNode.t) : code_gen_env =
     match var with
     | Variable (name, is_const, v) ->         
@@ -204,7 +207,9 @@ module CodeGen = struct
     | [] -> env
     | stmt :: rest ->
         let env' = code_gen_stmt env stmt in
-        code_gen_stmt_list env' rest
+        (* nothing after an exit is reachable, and LLVM rejects code after a branch *)
+        if is_terminated env'.builder then env'
+        else code_gen_stmt_list env' rest
 
   and code_gen_block (env: code_gen_env) (block: BlockNode.t) : code_gen_env =
     let local_env = copy_env env in
@@ -344,7 +349,8 @@ module CodeGen = struct
     (match node.else_branch with
     | Some else_block ->
         let _ = code_gen_stmt local_env else_block in
-        L.build_br merge_bb local_env.builder |> ignore
+        if not (is_terminated local_env.builder) then
+          L.build_br merge_bb local_env.builder |> ignore
     | None ->
         L.build_br merge_bb local_env.builder |> ignore);
 
@@ -396,13 +402,12 @@ module CodeGen = struct
     let _ = code_gen_stmt childres_env node.body in
 
     (* increment *)
-    let one = L.const_int int32_t node.direction in
-    let next_val = L.build_add (L.build_load int32_t loop_var_ptr "tmp" local_env.builder ) one "next" local_env.builder  in
-    L.build_store next_val loop_var_ptr local_env.builder  |> ignore;
-    
-    (* after block *)
-    if (L.block_terminator (L.insertion_block local_env.builder)) = None then
-      L.build_br cond_bb local_env.builder  |> ignore;
+    if not (is_terminated local_env.builder) then begin
+      let one = L.const_int int32_t node.direction in
+      let next_val = L.build_add (L.build_load int32_t loop_var_ptr "tmp" local_env.builder ) one "next" local_env.builder  in
+      L.build_store next_val loop_var_ptr local_env.builder  |> ignore;
+      L.build_br cond_bb local_env.builder  |> ignore
+    end;
 
     (* after block *)
     L.position_at_end after_bb local_env.builder;
@@ -476,7 +481,10 @@ module CodeGen = struct
     match L.classify_type (L.type_of value) with
     | L.TypeKind.Array -> (value, "print_str", value) (* it is surely a string:)*)
     | L.TypeKind.Integer ->(L.const_stringz context "%d\n", "print_int", value)
-    | L.TypeKind.Float | L.TypeKind.BFloat -> (L.const_stringz context "%f\n", "print_float", value)
+    | L.TypeKind.Float | L.TypeKind.BFloat ->
+        (* C passes floats to variadic functions such as printf as doubles *)
+        let double_value = L.build_fpext value (L.double_type context) "to_double" env.builder in
+        (L.const_stringz context "%f\n", "print_float", double_value)
     | L.TypeKind.Pointer ->
         let pointed_ty = L.element_type (L.type_of value) in
         (match L.classify_type pointed_ty with
@@ -515,7 +523,7 @@ module CodeGen = struct
     | None ->
         failwith "exit statement used outside of loop or block supporting exit"
 
-  and code_gen_program (ast: ProgramNode.t) =
+  and code_gen_module (ast: ProgramNode.t) : L.llmodule =
 
     let the_module = L.create_module context ast.program_name in 
 
@@ -548,8 +556,11 @@ module CodeGen = struct
     let _ = code_gen_stmt env ast.mainblock in
     if L.block_terminator (L.insertion_block builder) = None then
       L.build_ret (L.const_int int32_t 0) builder |> ignore;
+    the_module
+
+  let code_gen_program (ast: ProgramNode.t) =
     let program_name = ast.program_name ^ ".ll" in
-    L.print_module program_name the_module
+    L.print_module program_name (code_gen_module ast)
 end
 
 

@@ -169,7 +169,7 @@ and parse_expr_L0 input =
       end
   | Identifier id :: tail -> ExprNode.Variable (VarNode.Variable (id, false, (ValNode.Val None))), tail
   | UnaryOperator Minus :: tail ->
-        let expr, rest = parse_expression tail in  
+        let expr, rest = parse_expr_L0 tail in
         (ExprNode.UnaryOp expr, rest)
   | _ -> raise (ParserError ("Invalid expression, got: " ^ (token_to_string (List.hd input))))
 

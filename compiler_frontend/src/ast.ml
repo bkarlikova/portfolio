@@ -88,7 +88,7 @@ end = struct
   }
   let create start end_ dtype = { start; end_; dtype }
   let get_type (arr : t) =  arr.dtype
-  let length (arr : t) =  abs (arr.end_ - arr.start)
+  let length (arr : t) =  arr.end_ - arr.start + 1
   let get_real_index (arr : t) (idx: int) = idx - arr.start
 end
 

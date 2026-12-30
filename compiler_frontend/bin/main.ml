@@ -1,28 +1,27 @@
-
 open Semestral.Parser
 open Semestral.Lexer
 open Semestral.CodeGen
-(*open Semestral.AstPrinter*)
+open Semestral.Ast
+
+let read_file path = In_channel.with_open_text path In_channel.input_all
+
+let compile path =
+  let ast = read_file path |> get_list_of_chars |> lexer |> parse_program in
+  CodeGen.code_gen_program ast;
+  Printf.printf "Wrote %s.ll\n" ast.ProgramNode.program_name
+
+let fail message =
+  prerr_endline ("Error: " ^ message);
+  exit 1
 
 let () =
-    (*let file_name = Sys.argv.(1) in*)
-    (* let file_name = "../samples/fibonacci.mila" in
-    let ic = open_in file_name in
-    let program_string = In_channel.input_all ic in
-    close_in ic; *)
-    let program_string = "
-    program foo;
-    var i : integer;
-    begin
-        readln(i);
-        readln(i);
-        readln(i);
-        writeln(i);
-    end." in
-    
-    let input = program_string |> get_list_of_chars in
-    let tokens = lexer input in
-    let ast = parse_program tokens in
-    (*AstPrinter.print_program ast;*)
-    CodeGen.code_gen_program ast;
-
+  match Sys.argv with
+  | [| _; path |] ->
+    (try compile path with
+     | LexerError message
+     | ParserError message
+     | ArraySizeError message
+     | CodeGenError message
+     | Failure message
+     | Sys_error message -> fail message)
+  | _ -> fail "usage: semestral <source file>"
