@@ -2,8 +2,9 @@ cmake_minimum_required(VERSION 3.23)
 project(SEMESTRAL)
 
 set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_definitions("-Wall" "-g" "-o" "-std=c++11" "-lncurses")
+add_compile_options(-Wall -g)
 
 include_directories(src)
 include_directories(libs)
