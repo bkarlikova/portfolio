@@ -1,0 +1,11 @@
+(test
+ (name test_lexer)
+ (libraries semestral ounit2))
+
+(test
+ (name test_parser)
+ (libraries semestral ounit2))
+
+(test
+ (name test_codegen)
+ (libraries semestral ounit2 llvm llvm.analysis unix))

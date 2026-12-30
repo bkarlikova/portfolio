@@ -3,6 +3,7 @@
 #include <map>
 #include <stack>
 #include <string>
+#include <cstdint>
 #include <cstdlib>
 #include <iostream>
 #include <sstream>
@@ -47,7 +48,7 @@ using namespace std::chrono;
 
 struct Sensor{
     int mode = LIDAR;
-    int range = INT64_MAX;
+    int range = INT32_MAX;
     Sensor() = default;
     Sensor(int m, int r);
 };

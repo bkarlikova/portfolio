@@ -1,0 +1,12 @@
+(lang dune 3.17)
+
+(name semestral)
+
+(generate_opam_files true)
+
+(package
+ (name semestral)
+ (depends
+  ocaml
+  llvm
+  (ounit2 :with-test)))

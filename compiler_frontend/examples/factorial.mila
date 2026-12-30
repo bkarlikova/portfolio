@@ -1,0 +1,15 @@
+program factorial;
+
+function fact(n : integer) : integer;
+begin
+    if n < 2 then
+        fact := 1
+    else
+        fact := n * fact(n - 1);
+end;
+
+var i : integer;
+begin
+    for i := 1 to 5 do
+        writeln(fact(i));
+end.
